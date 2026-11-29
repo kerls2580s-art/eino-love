@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى إينو ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #090611;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #7c1d6940, transparent 35%),
+    radial-gradient(circle at 80% 70%, #6125a640, transparent 40%),
+    radial-gradient(circle at 50% 50%, #190c2c, transparent 80%);
+  z-index: -2;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  color: #ff6bb5;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 0;
+  opacity: .7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  width: 92%;
+  max-width: 700px;
+  margin: auto;
+  padding: 45px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.top .small {
+  color: #e9a0e8;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.top h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ffb2d9, #d6a3ff, #ff79b7);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  text-shadow: 0 0 35px #e84fbd30;
+}
+
+.top p {
+  color: #c9b7d9;
+  margin-top: 12px;
+}
+
+.card {
+  background: linear-gradient(145deg, #21132eeb, #100b1cfa);
+  border: 1px solid #c66cbd50;
+  border-radius: 25px;
+  padding: 30px 24px;
+  box-shadow: 0 0 45px #b02c9c20;
+  text-align: center;
+}
+
+.big-heart {
+  font-size: 75px;
+  display: block;
+  animation: heartbeat 1.5s infinite;
+  margin: 10px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+.card h2 {
+  color: #ffadd8;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #e0d3e9;
+  line-height: 2.1;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.main-btn {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #d946a5, #923fd1);
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 0 25px #d946a550;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #d946a580;
+}
+
+#letter {
+  display: none;
+  margin-top: 25px;
+  animation: show .9s ease;
+}
+
+@keyframes show {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-box {
+  text-align: right;
+  background: #160e22;
+  border: 1px solid #b45da65c;
+  padding: 25px 20px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.letter-box h2 {
+  text-align: center;
+  color: #ff9ed2;
+  margin-bottom: 20px;
+}
+
+.letter-box p {
+  line-height: 2.3;
+  color: #f2e5f5;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: center;
+  color: #ff9bd2;
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: 25px;
+}
+
+.question {
+  display: none;
+  margin-top: 25px;
+  animation: show 1s ease;
+}
+
+.question h2 {
+  font-size: 23px;
+  color: #ffaad9;
+  margin-bottom: 15px;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.answer-btn {
+  background: #a13eae;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+.answer-btn:hover {
+  background: #d34eaa;
+  transform: scale(1.04);
+}
+
+#result {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #291334;
+  border: 1px solid #e47bc5;
+  border-radius: 20px;
+  animation: show .8s ease;
+}
+
+#result p {
+  color: #ffe1f2;
+  line-height: 2;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #a995b7;
+  font-size: 12px;
+}
+
+.footer span {
+  color: #ff8ac8;
+}
+
+@media(max-width: 480px) {
+  .container { padding: 25px 0; }
+  .card { padding: 25px 16px; }
+  .letter-box { padding: 20px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <header class="top">
+    <div class="small">A MESSAGE FROM MY HEART</div>
+    <h1>إلى إينو ❤️</h1>
+    <p>في كلام كتير جوايا ونفسي تسمعيه للآخر...</p>
+  </header>
+
+  <section class="card">
+
+    <span class="big-heart">❤️</span>
+
+    <h2>إيريني.. إينو</h2>
+
+    <p>
+      عارفة إنك زعلانة مني، وعارف إن ممكن يكون في كلام كتير
+      مقدرتش أقولهولك...
+      <br>
+      بس المرة دي عايزك تسمعيني من قلبي.
+    </p>
+
+    <button class="main-btn" onclick="openLetter()">
+      افتحي رسالتي ❤️
+    </button>
+
+  </section>
+
+  <section id="letter">
+
+    <div class="letter-box">
+
+      <h2>رسالة من قلبي ليكي 🥺</h2>
+
+      <p>
+بصي يا إيريني...
+
+أنا هبدأ حياتي من جديد، بس في حاجة واحدة مش هقدر أغيرها، وهي إنك كنتي أول حب في حياتي، ولسه ليكي مكانة كبيرة جوا قلبي.
+
+والله أنا بحب وجودك في حياتي، ومش ناسيكي ولا ناسي أي حاجة حلوة بينا. أنا بحبك من وإحنا صغيرين، وإحنا عشرة وذكريات كتير، ومش سهل عليا أبدًا أتخيل إن كل ده يبقى مجرد ذكرى.
+
+مش عايز أتخيل يوم أشوفك فيه مع حد تاني، لأن نفسي أكون أنا الشخص اللي يشاركك حياتك وضحكتك وأيامك الحلوة.
+
+أنا عارف إنك زعلانة مني، ويمكن أكون غلطت في حقك، وعشان كده أنا بعتذرلك من قلبي.
+
+مش بطلب منك تنسي أي حاجة وجعتك، بس بطلب منك تفتكري كل حاجة حلوة كانت بينا.
+
+هحاول أغير من نفسي وأبقى أحسن، سواء رجعنا أو لأ، لأنك تستاهلي كل خير.
+
+بس بالله عليكي متنسيش إن كان في يوم حد حبك بجد، وكان شايفك أجمل حاجة حصلتله.
+
+ولو لسه في قلبك ليا مكان، سامحيني وخلينا نبدأ من جديد، ونبقى أحسن من الأول.
+      </p>
+
+      <div class="signature">
+        بحبك يا إينو ❤️
+        <br>
+        وهتفضلي أول حب ليا 🥺
+      </div>
+
+    </div>
+
+    <div class="card question">
+      <h2>ممكن ندي لحكايتنا فرصة جديدة؟ ❤️</h2>
+
+      <p>
+        مش لازم تردي دلوقتي، خدي وقتك وفكري براحتك.
+        كل اللي يهمني إنك تكوني مبسوطة.
+      </p>
+
+      <div class="answers">
+        <button class="answer-btn" onclick="choose('yes')">
+          ممكن نبدأ من جديد ❤️
+        </button>
+
+        <button class="answer-btn" onclick="choose('time')">
+          محتاجة وقت 🥺
+        </button>
+      </div>
+    </div>
+
+    <div id="result">
+      <p id="resultText"></p>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    صُنعت بكل الحب ❤️
+    <br>
+    <span>إلى إينو.. من شخص لسه بيحبك</span>
+  </footer>
+
+</div>
+
+<script>
+
+// النجوم
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 90; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  stars.appendChild(star);
+}
+
+// القلوب المتحركة
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💗","💕","💖","💜"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+// فتح الرسالة
+function openLetter() {
+  const letter = document.getElementById("letter");
+
+  letter.style.display = "block";
+
+  document.querySelector(".question").style.display = "block";
+
+  document.querySelector(".main-btn").style.display = "none";
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 200);
+}
+
+// الرد على السؤال
+function choose(answer) {
+  const result = document.getElementById("result");
+  const resultText = document.getElementById("resultText");
+
+  if(answer === "yes") {
+    resultText.innerHTML =
+      "فرحتيني بكلامك يا إينو ❤️🥺<br>خلينا ناخد الأمور واحدة واحدة، ونتكلم ونفهم بعض ونبني حاجة أحسن من الأول.";
+
+  } else {
+    resultText.innerHTML =
+      "خدي وقتك يا إينو، وأنا هحترم قرارك ومش هضغط عليكي. أتمنى ليكي كل السعادة والخير من قلبي ❤️";
+  }
+
+  result.style.display = "block";
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+</script>
+
+</body>
+</html>
